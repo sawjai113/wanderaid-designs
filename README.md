@@ -32,6 +32,7 @@ What changes on the trip-details page:
 - Body order: hero → Trip sections → Activity (the Who’s going card and the Open group chat card are removed — both were
   duplicates of the People and Chat tiles, which keep their count, unread dot and signed-out copy).
 - Icons: solid forest plate (light `forestDeep`, dark `forest`), cream / dark glyph; placeholders get an outlined plate.
+- Rename (owner, 2026-12-25): the tile, the room nav title and the Home card become **Expenses** (was Money); copy-only, fits the tile at 390 pt and XXL.
 - Flagged, not removed: the Activity empty-state card reads like a placeholder now that it is the only block under the tiles.
 - Not included: avatar faces on tiles, any grid/bento change, anything else on the page.
 

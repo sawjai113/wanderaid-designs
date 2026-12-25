@@ -16,6 +16,25 @@ Open: `variants/007-trip-sections-refined/index.html`
 - Two redundancies flagged on the same screen: the **Who's going** card (duplicates the People tile) and the **Open group chat**
   card (duplicates the Chat tile).
 
+## Rename: Money → Expenses (owner, 2026-12-25)
+
+The tile title is **Expenses**, not Money. Three strings change, copy only — no layout change:
+
+| Where | Line | Change |
+|---|---|---|
+| Trip-sections tile | `TripSummaryView.swift:546` | `title: "Money"` → `"Expenses"` (`moneySubtitle` “You owe $42” stays) |
+| Expenses room nav title | `ExpenseViews.swift:38` | `RoomContentScaffold(navigationTitle: "Money")` → `"Expenses"` |
+| Home card (unmapped balance) | `TripDashboardView.swift:1605` | “Money across trips” → “Expenses across trips” |
+
+**Fit check (measured in the rendered mock):** the tile's text column is 146 pt at 390 pt (174 pt tile − 13 pt padding each side).
+“Expenses” at 15 pt semibold measures 69.5 pt (47 % of the column, ~76 pt spare; “Money” was 48.4 pt) and at 140 % / XXL
+(21 pt) 93.8 pt (64 %, still one line; “Money” was 65.6 pt). No wrap, no ellipsis, no dot collision — the dot sits in the top
+row beside the plate and the title has its own line. The room nav title and the Home headline are single-line too.
+**No adjustment to the subtitle, dot or tile height is needed.**
+
+**Not renamed** (the owner named three strings): Home’s “Your money” section header, the “Owed to you” / “You owe”
+metric labels, the room toolbar’s “Add Expense”, and the `MoneyMetric` / `MoneyRoomContentOrder` type names.
+
 ## What the page shows
 
 ### 1 · Before → after
@@ -70,15 +89,17 @@ Only `GroupTripApp/TripSummaryView.swift` plus a small plate style. No `AppTheme
 
 1. **Body:** delete `WhosGoingCard(participants:)` (line 110) and `chatActionCard` (line 114). Order becomes hero → `TripSectionsGrid` → `ActivityEmptyStateCard`.
 2. **Dead code:** delete the private `WhosGoingCard` (650–684) and `chatActionCard` (292–311); `channelChatDestination` (261) becomes unused → delete. `chatLandingDestination` stays (the Chat tile uses it).
-3. **Plate:** drop `tint:` from `TripSectionGridCard` / `PlaceholderTripSectionGridCard` and the six `AppTheme.FeatureColor.*` arguments in `TripSectionsGrid` (516–578). Draw the forest plate:
+3. **Rename (owner, 2026-12-25):** `title: "Money"` → `"Expenses"` in `TripSectionGridCard` (`TripSummaryView.swift:546`); `RoomContentScaffold(navigationTitle: "Expenses")` (`ExpenseViews.swift:38`); “Money across trips” → “Expenses across trips” (`TripDashboardView.swift:1605`). Copy only — see the rename section above for the fit check.
+4. **Plate:** drop `tint:` from `TripSectionGridCard` / `PlaceholderTripSectionGridCard` and the six `AppTheme.FeatureColor.*` arguments in `TripSectionsGrid` (516–578). Draw the forest plate:
    - active: plate = `colorScheme == .dark ? Editorial.forest : Editorial.forestDeep`, glyph = `colorScheme == .dark ? Editorial.background : Editorial.card`;
    - placeholder: `card` fill + 1 pt `border` stroke, glyph `secondaryText`;
    - either a ~12-line private `TripSectionPlate` view or a `filled` style on `WaniIconBadge` (whose `tint.opacity(0.1)` back plate is what today's colours ride on).
-4. **`AppTheme.FeatureColor` stays** — still used by `TripPlanningView`, `TripPlacesView`, `ChatViews`, `PeoplePreviewCard`. Only the trip-sections call sites stop using it.
-5. **Tests:** no unit tests reference "Who's going" / "Open group chat" on this screen (only assistant copy does). Check the UI-test lane for taps on `Open group chat` or scrolls for "Who's going" — retarget to the Chat tile / the People tile.
+5. **`AppTheme.FeatureColor` stays** — still used by `TripPlanningView`, `TripPlacesView`, `ChatViews`, `PeoplePreviewCard`. Only the trip-sections call sites stop using it.
+6. **Tests:** no unit tests reference "Who's going" / "Open group chat" on this screen (only assistant copy does). Check the UI-test lane for taps on `Open group chat` or scrolls for "Who's going" — retarget to the Chat tile / the People tile.
 
-**Not in this handoff:** the Activity card (flagged only), avatar faces on tiles, any grid/layout change, anything else on the
-trip-details screen.
+**Not in this handoff:** the Activity card (flagged only), avatar faces on tiles, any grid/layout change, any other “Money”
+copy (Home’s “Your money” header, the “Owed to you” / “You owe” labels, “Add Expense”, `MoneyMetric` /
+`MoneyRoomContentOrder`), anything else on the trip-details screen.
 
 ## Rebuild
 
