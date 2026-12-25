@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanderaid — Trip sections — Direction C refined</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --serif: ui-serif, "New York", Georgia, "Iowan Old Style", "Times New Roman", serif; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; background: #F4F2EE; color: #1C1A17; line-height: 1.5; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 44px 22px 80px; }
+.kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #8A6D4B; margin-bottom: 12px; }
+h1 { font: 700 clamp(32px, 4.4vw, 48px)/1.05 var(--serif); letter-spacing: -0.02em; margin-bottom: 14px; }
+.page-head { max-width: 880px; margin-bottom: 16px; }
+.page-head p { font-size: 17px; color: #5C5750; }
+.quote { margin: 18px 0 4px; padding: 14px 18px; border-left: 3px solid #2F684E; background: #FFFDF8; border-radius: 0 14px 14px 0;
+  color: #3C362E; font-size: 15.5px; max-width: 840px; }
+.quote span { display: block; margin-top: 8px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #8A6D4B; font-weight: 800; }
+.pill { display: inline-flex; gap: 8px; align-items: center; margin: 18px 0 24px; padding: 10px 15px; border-radius: 999px;
+  background: #FFFDF8; border: 1px solid #E0D0B5; color: #5C4B35; font-size: 13.5px; }
+.pill strong { color: #2F684E; }
+nav.jump { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+nav.jump a { font-size: 13px; font-weight: 700; text-decoration: none; color: #261F17; background: #FFFDF8; border: 1px solid #E0D5C0;
+  padding: 8px 13px; border-radius: 999px; }
+nav.jump a:hover { border-color: #2F684E; color: #2F684E; }
+h2.sec { font: 700 30px/1.1 var(--serif); letter-spacing: -0.02em; margin: 40px 0 8px; border-top: 1px solid #E2D8C6; padding-top: 30px; }
+.sech { max-width: 820px; margin-bottom: 16px; }
+.sech p { font-size: 15.5px; color: #4F483F; }
+.phones { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.phone { max-width: 100%; border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 1px rgba(28,26,23,0.10), 0 26px 52px -34px rgba(28,26,23,0.5); }
+.plabel { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 7px 14px; background: #1C1A17; color: #F6EEE1; }
+.plabel.after { background: #2F684E; color: #FFFDF8; }
+/* ---------- screen ---------- */
+.screen { width: 390px; max-width: 100%; --b: 15px; overflow: hidden; display: flex; flex-direction: column; gap: 22px;
+  padding: 16px 16px 20px; height: 1120px; background: var(--paper); color: var(--ink); }
+.screen.theme-light { --paper: #F7F2E8; --card: #FFFDF8; --raised: #FFFFFF; --ink: #261F17; --muted: #796E60; --soft: #9A8568;
+  --line: #E6D9C6; --forest: #2F684E; --plate: #1F4F39; --onplate: #FFFDF8; --sand: #C58D53; --owed: #A75F3B; --sandt: rgba(197,141,83,0.16); }
+.screen.theme-dark { --paper: #12100E; --card: #231E18; --raised: #2A231C; --ink: #F6EEE1; --muted: #B8A991; --soft: #9C8E7A;
+  --line: #45392D; --forest: #83C59B; --plate: #83C59B; --onplate: #12100E; --sand: #D9A767; --owed: #E28B67; --sandt: rgba(217,167,103,0.18); }
+.screen.xxl { --b: 21px; }
+/* hero */
+.hero { position: relative; height: 292px; border-radius: 28px; overflow: hidden; flex: none;
+  background-image: linear-gradient(to top, rgba(22,17,12,0.86), rgba(22,17,12,0.2) 58%, rgba(22,17,12,0.06)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 420'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E9B46F'/%3E%3Cstop offset='0.48' stop-color='%23D78975'/%3E%3Cstop offset='1' stop-color='%23644A35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='760' height='420' fill='url(%23sky)'/%3E%3Ccircle cx='590' cy='92' r='54' fill='%23F6D49A' opacity='0.88'/%3E%3Cpath d='M0 276 C110 230 165 285 260 245 C360 202 450 258 560 216 C640 186 704 204 760 178 L760 420 L0 420 Z' fill='%232F684E' opacity='0.82'/%3E%3Cpath d='M0 322 C126 274 204 348 324 292 C430 242 522 306 640 252 C692 228 728 226 760 218 L760 420 L0 420 Z' fill='%231F4F39' opacity='0.9'/%3E%3Cpath d='M368 112 l42 128 h-84 z M350 242 h38 v74 h-38z M320 168 h98 v26 h-98z' fill='%23FFF8ED' opacity='0.82'/%3E%3Cpath d='M120 300 C160 270 198 270 242 302 C198 314 158 314 120 300z' fill='%23FFF8ED' opacity='0.32'/%3E%3C/svg%3E");
+  background-size: cover; background-position: center; color: #FFF8ED; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hctl { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; }
+.hbtn { width: 36px; height: 36px; border-radius: 999px; background: rgba(255,253,248,0.92); color: #1F4F39; display: grid;
+  place-items: center; font-size: 18px; font-weight: 700; }
+.hbadge { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; padding: 4px 9px; border-radius: 999px;
+  background: rgba(22,17,12,0.42); color: #FFF8ED; margin-bottom: 8px; }
+.hey { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--sand); }
+.htitle { font: 600 28px/1.05 var(--serif); letter-spacing: -0.02em; margin-top: 4px; }
+.hmeta { font-size: 15px; color: rgba(255,255,255,0.86); margin-top: 4px; }
+.cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; padding: 8px 6px; border-radius: 16px;
+  background: rgba(255,248,237,0.14); border: 1px solid rgba(255,248,237,0.3); text-align: center; }
+.cd span { font-size: 8px; font-weight: 800; letter-spacing: .1em; color: rgba(255,248,237,0.82); }
+.cd b { display: block; font: 600 21px/1 var(--serif); color: #FFF8ED; margin-bottom: 3px; }
+/* section header + cards */
+.sect { display: block; }
+.shead { margin: 0 2px 10px; }
+.skick { font-size: calc(var(--b) * 0.7); font-weight: 700; letter-spacing: 1.2px; color: var(--muted); }
+.ssub { font-size: calc(var(--b) * 0.95); color: var(--muted); margin-top: 3px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 18px 44px -38px rgba(28,26,23,0.5); }
+.ic { width: calc(var(--b) * 1.42); height: calc(var(--b) * 1.42); stroke: currentColor; fill: none; stroke-width: 1.85;
+  stroke-linecap: round; stroke-linejoin: round; display: block; }
+.tx { flex: 1; min-width: 0; }
+.tx b { display: block; font-size: calc(var(--b) * 1.02); font-weight: 650; letter-spacing: -0.01em; }
+.tx i { display: block; font-style: normal; font-size: calc(var(--b) * 0.83); color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.chev { color: var(--soft); font-size: calc(var(--b) * 1.3); line-height: 1; flex: none; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--owed); flex: none; }
+.dot.abs { position: absolute; top: 14px; right: 14px; width: 8px; height: 8px; }
+.plate { width: 32px; height: 32px; border-radius: 9px; background: var(--plate); color: var(--onplate); display: grid;
+  place-items: center; flex: none; }
+.plate .ic { width: calc(var(--b) * 1.12); height: calc(var(--b) * 1.12); }
+.plate.big { width: 48px; height: 48px; border-radius: 16px; }
+.plate.big .ic { width: calc(var(--b) * 1.5); height: calc(var(--b) * 1.5); }
+.plate.ghost { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.plate.sandt { background: var(--sandt); color: var(--sand); }
+.plate.now { /* today: FeatureColor tint, 10 % opacity */ }
+/* grid (C) */
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 13px; min-height: 96px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px; color: var(--ink);
+  box-shadow: 0 18px 44px -38px rgba(28,26,23,0.45); }
+.tile .top { display: flex; align-items: flex-start; justify-content: space-between; }
+.tile.off .tx b { color: var(--muted); font-weight: 600; }
+.tile.off .tx i { color: var(--muted); }
+.tile.tallx { min-height: 112px; }
+.tfoot { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.av { width: 20px; height: 20px; border-radius: 999px; background: #EADCC5; color: #1F4F39; display: grid; place-items: center;
+  font-size: 8.5px; font-weight: 800; margin-left: -5px; }
+.av:first-child { margin-left: 0; }
+.theme-dark .av { background: #3A2F24; color: #BDECCB; }
+.cnt { font-size: calc(var(--b) * 0.83); color: var(--muted); margin-left: 2px; }
+/* who's going card */
+.who { padding: 14px; display: flex; align-items: center; gap: 12px; }
+.avs { display: flex; flex: none; }
+.avs span { width: 30px; height: 30px; border-radius: 999px; margin-left: -7px; background: #EADCC5; color: #1F4F39; display: grid;
+  place-items: center; font-size: 10.5px; font-weight: 800; border: 2px solid var(--card); }
+.theme-dark .avs span { background: #3A2F24; color: #BDECCB; }
+.avs span:first-child { margin-left: 0; }
+.who .tx b { font-size: calc(var(--b) * 0.95); }
+/* activity + chat action cards */
+.act { padding: 14px; display: flex; align-items: flex-start; gap: 11px; }
+.actx { padding: 16px; display: flex; align-items: center; gap: 14px; position: relative; }
+.actx .tx b { font-size: calc(var(--b) * 1.02); }
+/* review cards */
+.rev { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 6px; }
+.rcard { background: #FFFDF8; border: 1px solid #E2D8C6; border-radius: 18px; padding: 18px; }
+.rcard h3 { font: 600 20px/1.2 var(--serif); margin-bottom: 8px; }
+.rcard p, .rcard li { font-size: 14.5px; color: #4F483F; }
+.rcard ul { margin: 6px 0 0 18px; }
+.rcard li { margin-bottom: 6px; }
+.rcard code { background: #EFE8DA; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+.rcard .verdict { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px; background: rgba(47,104,78,0.12); color: #1F4F39; }
+.rcard .verdict.warn { background: rgba(197,141,83,0.18); color: #85582F; }
+.study { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.study .tbox { border-radius: 18px; padding: 14px; border: 1px solid #E2D8C6; }
+.study .tbox.theme-light { background: #F7F2E8; }
+.study .tbox.theme-dark { background: #12100E; border-color: #3A3127; }
+.study h4 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8A6D4B; margin-bottom: 10px; }
+.study .tbox.theme-dark h4 { color: #D9A767; }
+.study .tile { max-width: 170px; }
+table.imp { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; background: #FFFDF8; }
+table.imp th, table.imp td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #E8DFCF; vertical-align: top; }
+table.imp th { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #8A6D4B; }
+table.imp code { background: #EFE8DA; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+footer { margin-top: 50px; font-size: 13.5px; color: #8A857C; max-width: 820px; }
+footer code { background: #E9E4DA; padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+@media (max-width: 700px) {
+  table.imp, table.imp tbody, table.imp tr, table.imp td { display: block; width: auto; }
+  table.imp { background: transparent; }
+  table.imp thead { display: none; }
+  table.imp tr { background: #FFFDF8; border: 1px solid #E8DFCF; border-radius: 14px; padding: 6px 0 10px; margin-bottom: 12px; }
+  table.imp td { border: 0; padding: 4px 14px; }
+  table.imp td::before { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8A6D4B; font-weight: 800; margin-bottom: 2px; }
+  table.imp td:nth-child(1)::before { content: "File"; }
+  table.imp td:nth-child(2)::before { content: "Change"; }
+  table.imp td:nth-child(3)::before { content: "Cost"; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.6s6.4-6 6.4-10.9a6.4 6.4 0 1 0-12.8 0c0 4.9 6.4 10.9 6.4 10.9Z"/><circle cx="12" cy="9.8" r="2.3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="3.2"/><path d="M3.6 10.3h16.8M8.3 3.6v4M15.7 3.6v4"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24"><circle cx="9.3" cy="8.4" r="3.1"/><path d="M3.3 19.5c0-3 2.7-5.1 6-5.1s6 2.1 6 5.1"/><path d="M16.3 5.9a3 3 0 0 1 0 5.2M17.9 14.8c1.7.6 2.8 2.2 2.8 4.1"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><path d="M6.3 3.6h11.4v16.8l-2.85-1.9-2.85 1.9-2.85-1.9-2.85 1.9z"/><path d="M9.3 8.6h5.4M9.3 12.4h5.4"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.6" y="5.6" width="16.8" height="13.2" rx="3.2"/><circle cx="8.7" cy="10.3" r="1.4"/><path d="M4.8 16.7l4.5-4.1 3.2 2.7 2.8-2.2 4.1 3.6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.1 7.7a3.1 3.1 0 0 1 3.1-3.1h9.5a3.1 3.1 0 0 1 3.1 3.1v6.2a3.1 3.1 0 0 1-3.1 3.1h-5.5L7 20.1v-3.1h-.2a3.1 3.1 0 0 1-2.7-3z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.6l1.9 5.1 5.1 1.9-5.1 1.9L11 17.6l-1.9-5.1L4 10.6l5.1-1.9z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="kicker">Wanderaid · Round 5 · Refined · issue #43</div>
+    <h1>Direction C — Forest plates, refined</h1>
+    <p>The owner picked <strong>C · Forest plates</strong> out of the round-5 directions: keep the 2 × 3 grid, move all six icons
+    onto one forest plate. This page applies C to the real trip-details screen and folds in the two redundancies he flagged
+    — the <em>Who’s going</em> card and the <em>Open group chat</em> card — as a before → after for approval.
+    Light and dark at 390 pt, XXL check, and what the change touches in code.</p>
+    <div class="quote">“I think the forest plate direction is best out of the suggested. I like the looks of the asymmetric tiles but I don’t
+    know if it’s functionally the best because I’m not sure what people might want as the larger tile and if they would all agree on
+    this.”<span>Owner, 2026-12-25</span></div>
+    <div class="pill"><strong>Mockups only.</strong> No app code changed; E (Bento) stays on the round-5 page as considered-only.</div>
+  </header>
+
+  <nav class="jump">
+    <a href="#ba">Before → after</a><a href="#keep">Where the content lives</a><a href="#tiles">Tile study</a>
+    <a href="#activity">Activity card — flagged</a><a href="#xxl">XXL</a><a href="#impl">Implementation</a>
+  </nav>
+
+  <h2 class="sec" id="ba">1 · Before → after</h2>
+  <div class="sech"><p>Same screen, same order otherwise. <strong>Before</strong>: hero → trip sections (six pre-theme icon colours) →
+  Who’s going → Activity → Open group chat. <strong>After</strong>: hero → trip sections (C: one forest plate per icon) →
+  Activity. The page is five blocks shorter once the two duplicates are folded into the tiles.</p></div>
+  <div class="phones"><div class="phone"><div class="plabel">Before · light</div><div class="screen theme-light"><div class="hero"><div class="hctl"><span class="hbtn">&#8249;</span><span class="hbtn">&#8943;</span></div><div class="hbottom"><span class="hbadge">UPCOMING</span><div class="hey">THIS TRIP BEGINS IN</div><div class="htitle">Kyoto, Japan</div><div class="hmeta">Apr 6–13, 2027 · 7 travelers</div><div class="cd"><span><b>71</b>DAYS</span><span><b>14</b>HRS</span><span><b>22</b>MIN</span><span><b>08</b>SEC</span></div></div></div><div class="sect"><div class="shead"><div class="skick">TRIP SECTIONS</div><div class="ssub">Tap into the room you need.</div></div><div class="tiles"><a class="tile"><div class="top"><span class="plate now" style="color:#F54236;background:#F542361A"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="dot"></span></div><div class="tx"><b>Places</b><i>21 saved · 1 vote</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#FF9900;background:#FF99001A"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="dot"></span></div><div class="tx"><b>Itinerary</b><i>3 open</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#9C26B0;background:#9C26B01A"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#1A75D1;background:#1A75D11A"><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg></span><span class="dot"></span></div><div class="tx"><b>Money</b><i>You owe $42</i></div></a><a class="tile off"><div class="top"><span class="plate now" style="color:#C58D53;background:#C58D531A"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></div><div class="tx"><b>Memories</b><i>Guest book later</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#2196F2;background:#2196F21A"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="dot"></span></div><div class="tx"><b>Chat</b><i>Group thread</i></div></a></div></div><div class="sect"><div class="shead"><div class="skick">WHO’S GOING</div></div><div class="card who"><div class="avs"><span>S</span><span>M</span><span>J</span><span>P</span><span>A</span><span>+2</span></div><div class="tx"><b>7 travelers</b><i>Sawyer, Maya, Jon, Priya, Ana…</i></div></div></div><div class="sect"><div class="shead"><div class="skick">ACTIVITY</div></div><div class="card act"><span class="plate sandt"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div class="tx"><b>Nothing here yet</b><i>Trip activity will appear here after shared updates are wired in.</i></div></div></div><div class="sect"><div class="card actx"><span class="dot abs"></span><span class="plate big now" style="color:#2196F2;background:#2196F21A"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div class="tx"><b>Open group chat</b><i>Start the shared trip conversation.</i></div><span class="chev">&#8250;</span></div></div></div></div><div class="phone"><div class="plabel">After · light — picked</div><div class="screen theme-light"><div class="hero"><div class="hctl"><span class="hbtn">&#8249;</span><span class="hbtn">&#8943;</span></div><div class="hbottom"><span class="hbadge">UPCOMING</span><div class="hey">THIS TRIP BEGINS IN</div><div class="htitle">Kyoto, Japan</div><div class="hmeta">Apr 6–13, 2027 · 7 travelers</div><div class="cd"><span><b>71</b>DAYS</span><span><b>14</b>HRS</span><span><b>22</b>MIN</span><span><b>08</b>SEC</span></div></div></div><div class="sect"><div class="shead"><div class="skick">TRIP SECTIONS</div><div class="ssub">Tap into the room you need.</div></div><div class="tiles"><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="dot"></span></div><div class="tx"><b>Places</b><i>21 saved · 1 vote</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="dot"></span></div><div class="tx"><b>Itinerary</b><i>3 open</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg></span><span class="dot"></span></div><div class="tx"><b>Money</b><i>You owe $42</i></div></a><a class="tile off"><div class="top"><span class="plate ghost"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></div><div class="tx"><b>Memories</b><i>Guest book later</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="dot"></span></div><div class="tx"><b>Chat</b><i>Group thread</i></div></a></div></div><div class="sect"><div class="shead"><div class="skick">ACTIVITY</div></div><div class="card act"><span class="plate sandt"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div class="tx"><b>Nothing here yet</b><i>Trip activity will appear here after shared updates are wired in.</i></div></div></div></div></div></div>
+  <div class="phones" style="margin-top:18px"><div class="phone"><div class="plabel">Before · dark</div><div class="screen theme-dark"><div class="hero"><div class="hctl"><span class="hbtn">&#8249;</span><span class="hbtn">&#8943;</span></div><div class="hbottom"><span class="hbadge">UPCOMING</span><div class="hey">THIS TRIP BEGINS IN</div><div class="htitle">Kyoto, Japan</div><div class="hmeta">Apr 6–13, 2027 · 7 travelers</div><div class="cd"><span><b>71</b>DAYS</span><span><b>14</b>HRS</span><span><b>22</b>MIN</span><span><b>08</b>SEC</span></div></div></div><div class="sect"><div class="shead"><div class="skick">TRIP SECTIONS</div><div class="ssub">Tap into the room you need.</div></div><div class="tiles"><a class="tile"><div class="top"><span class="plate now" style="color:#F54236;background:#F542361A"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="dot"></span></div><div class="tx"><b>Places</b><i>21 saved · 1 vote</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#FF9900;background:#FF99001A"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="dot"></span></div><div class="tx"><b>Itinerary</b><i>3 open</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#9C26B0;background:#9C26B01A"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#1A75D1;background:#1A75D11A"><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg></span><span class="dot"></span></div><div class="tx"><b>Money</b><i>You owe $42</i></div></a><a class="tile off"><div class="top"><span class="plate now" style="color:#C58D53;background:#C58D531A"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></div><div class="tx"><b>Memories</b><i>Guest book later</i></div></a><a class="tile"><div class="top"><span class="plate now" style="color:#2196F2;background:#2196F21A"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="dot"></span></div><div class="tx"><b>Chat</b><i>Group thread</i></div></a></div></div><div class="sect"><div class="shead"><div class="skick">WHO’S GOING</div></div><div class="card who"><div class="avs"><span>S</span><span>M</span><span>J</span><span>P</span><span>A</span><span>+2</span></div><div class="tx"><b>7 travelers</b><i>Sawyer, Maya, Jon, Priya, Ana…</i></div></div></div><div class="sect"><div class="shead"><div class="skick">ACTIVITY</div></div><div class="card act"><span class="plate sandt"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div class="tx"><b>Nothing here yet</b><i>Trip activity will appear here after shared updates are wired in.</i></div></div></div><div class="sect"><div class="card actx"><span class="dot abs"></span><span class="plate big now" style="color:#2196F2;background:#2196F21A"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div class="tx"><b>Open group chat</b><i>Start the shared trip conversation.</i></div><span class="chev">&#8250;</span></div></div></div></div><div class="phone"><div class="plabel">After · dark — picked</div><div class="screen theme-dark"><div class="hero"><div class="hctl"><span class="hbtn">&#8249;</span><span class="hbtn">&#8943;</span></div><div class="hbottom"><span class="hbadge">UPCOMING</span><div class="hey">THIS TRIP BEGINS IN</div><div class="htitle">Kyoto, Japan</div><div class="hmeta">Apr 6–13, 2027 · 7 travelers</div><div class="cd"><span><b>71</b>DAYS</span><span><b>14</b>HRS</span><span><b>22</b>MIN</span><span><b>08</b>SEC</span></div></div></div><div class="sect"><div class="shead"><div class="skick">TRIP SECTIONS</div><div class="ssub">Tap into the room you need.</div></div><div class="tiles"><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="dot"></span></div><div class="tx"><b>Places</b><i>21 saved · 1 vote</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="dot"></span></div><div class="tx"><b>Itinerary</b><i>3 open</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg></span><span class="dot"></span></div><div class="tx"><b>Money</b><i>You owe $42</i></div></a><a class="tile off"><div class="top"><span class="plate ghost"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></div><div class="tx"><b>Memories</b><i>Guest book later</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="dot"></span></div><div class="tx"><b>Chat</b><i>Group thread</i></div></a></div></div><div class="sect"><div class="shead"><div class="skick">ACTIVITY</div></div><div class="card act"><span class="plate sandt"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div class="tx"><b>Nothing here yet</b><i>Trip activity will appear here after shared updates are wired in.</i></div></div></div></div></div></div>
+  <h2 class="sec" id="keep">2 · Nothing is lost — where that content lives</h2>
+  <div class="sech"><p>Both removed blocks were duplicates of a tile that already carries the same information and already opens
+  the same room. The tiles get no new badges or faces: the count and the unread dot were already there.</p></div>
+  <div class="rev">
+    <div class="rcard">
+      <h3>People — was “Who’s going”</h3>
+      <ul>
+        <li>The tile already says <code>7 going</code> and opens the People room.</li>
+        <li>The room is where the names, roles and invite live (<code>PeopleFeatureView</code>) — the summary card only held a
+        truncated names line (<code>lineLimit(1)</code>, “Sawyer, Maya, Jon, Priya, Ana…”), which told you less than the room does.</li>
+        <li>The hero metadata also still reads “7 travelers”.</li>
+      </ul>
+      <span class="verdict">Covered by the People tile</span>
+    </div>
+    <div class="rcard">
+      <h3>Chat — was “Open group chat”</h3>
+      <ul>
+        <li>The Chat tile already carries the unread dot (<code>chatShowsUnreadDot</code>) and opens the chat destination.</li>
+        <li>Signed out, the tile shows the same placeholder copy the card did: <code>Chat needs a signed-in account</code> — see the
+        signed-out phone below.</li>
+        <li>The card’s description (“Start the shared trip conversation.”) is the only sentence that goes away; the tile’s
+        “Group thread” says what it is.</li>
+      </ul>
+      <span class="verdict">Covered by the Chat tile</span>
+    </div>
+    <div class="rcard">
+      <h3>What changes in the reading order</h3>
+      <ul>
+        <li>Screen goes hero → trip sections → Activity. The tiles are now the only navigation block on the page, and the
+        “who’s going” summary and the chat shortcut are one tap each through them.</li>
+        <li>No counts, no unread state and no destination is lost. No new copy except the Chat tile’s signed-out line, which
+        already exists in the tile code.</li>
+      </ul>
+      <span class="verdict">Nothing dropped</span>
+    </div>
+  </div>
+  <div class="phones" style="margin-top:20px"><div class="phone"><div class="plabel">After · light · signed out</div><div class="screen theme-light"><div class="hero"><div class="hctl"><span class="hbtn">&#8249;</span><span class="hbtn">&#8943;</span></div><div class="hbottom"><span class="hbadge">UPCOMING</span><div class="hey">THIS TRIP BEGINS IN</div><div class="htitle">Kyoto, Japan</div><div class="hmeta">Apr 6–13, 2027 · 7 travelers</div><div class="cd"><span><b>71</b>DAYS</span><span><b>14</b>HRS</span><span><b>22</b>MIN</span><span><b>08</b>SEC</span></div></div></div><div class="sect"><div class="shead"><div class="skick">TRIP SECTIONS</div><div class="ssub">Tap into the room you need.</div></div><div class="tiles"><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="dot"></span></div><div class="tx"><b>Places</b><i>21 saved · 1 vote</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="dot"></span></div><div class="tx"><b>Itinerary</b><i>3 open</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg></span><span class="dot"></span></div><div class="tx"><b>Money</b><i>You owe $42</i></div></a><a class="tile off"><div class="top"><span class="plate ghost"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></div><div class="tx"><b>Memories</b><i>Guest book later</i></div></a><a class="tile off"><div class="top"><span class="plate ghost"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span></div><div class="tx"><b>Chat</b><i>Chat needs a signed-in account</i></div></a></div></div><div class="sect"><div class="shead"><div class="skick">ACTIVITY</div></div><div class="card act"><span class="plate sandt"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div class="tx"><b>Nothing here yet</b><i>Trip activity will appear here after shared updates are wired in.</i></div></div></div></div></div><div class="rcard" style="max-width:520px">
+      <h3>Signed out</h3>
+      <p>The Chat tile takes the placeholder treatment (outlined plate, muted title, no chevron and no dot) and the copy
+      “Chat needs a signed-in account”; tapping it still raises the same “Chat coming soon” alert as before. Memories keeps
+      its placeholder tile the same way. Nothing else on the page changes when signed out — which is exactly what the removed
+      <code>PlaceholderActionCard</code> used to say, twice.</p>
+    </div></div>
+  <h2 class="sec" id="tiles">3 · Tile study — should the People tile carry faces?</h2>
+  <div class="sech"><p>Checked because removing “Who’s going” takes the photo-less avatar cluster with it. Left: the picked
+  tile, count only. Right: the same tile with a miniature avatar row. Light on top, dark below.</p></div>
+  <div class="study"><div class="tbox theme-light"><h4>Light · count only — picked</h4><div class="screen theme-light" style="width:auto;height:auto;padding:0;background:transparent;--b:15px;display:block"><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a></div></div><div class="tbox theme-light"><h4>Light · with avatars — not picked</h4><div class="screen theme-light" style="width:auto;height:auto;padding:0;background:transparent;--b:15px;display:block"><a class="tile tallx"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><div class="tfoot"><span class="av">S</span><span class="av">M</span><span class="av">J</span><span class="av">+4</span><span class="cnt">7 going</span></div></div></a></div></div><div class="tbox theme-dark"><h4>Dark · count only — picked</h4><div class="screen theme-dark" style="width:auto;height:auto;padding:0;background:transparent;--b:15px;display:block"><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a></div></div><div class="tbox theme-dark"><h4>Dark · with avatars — not picked</h4><div class="screen theme-dark" style="width:auto;height:auto;padding:0;background:transparent;--b:15px;display:block"><a class="tile tallx"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><div class="tfoot"><span class="av">S</span><span class="av">M</span><span class="av">J</span><span class="av">+4</span><span class="cnt">7 going</span></div></div></a></div></div></div>
+  <div class="rcard" style="margin-top:18px">
+    <h3>Verdict: keep the count only</h3>
+    <p>The avatar row pushes the tile from 96 pt to ~112 pt, adds four sub-views per tile (initials + a “+4” chip) that fight
+    the title at XXL, and it repeats a list the People room already shows in full. The count already answers the only question
+    the tile has to answer (“how many are going”). <strong>Not included.</strong></p>
+    <span class="verdict warn">Not free, and it clutters</span>
+  </div>
+  <h2 class="sec" id="activity">4 · Flagged: the Activity empty-state card now looks odd</h2>
+  <div class="sech"><p><strong>Not removed</strong> — it was not part of the owner’s ruling. But with Who’s going and Open group chat
+  gone, “Activity” is the only block under the tiles, and it is the only thing on the page that is not live: a
+  <code>sparkles</code> badge, “Nothing here yet”, and <em>“Trip activity will appear here after shared updates are wired in.”</em>
+  That last sentence is build language, not trip language, and it now sits alone under a grid of working sections, so it reads
+  like a placeholder in the middle of a finished page rather than an empty state.</p></div>
+  <div class="rev">
+    <div class="rcard">
+      <h3>What it says today</h3>
+      <p style="margin-top:4px">ACTIVITY → card: sand <code>sparkles</code> badge · <b>Nothing here yet</b> · “Trip activity will appear here
+      after shared updates are wired in.”</p>
+      <ul>
+        <li>It is not redundant with any tile — there is no Activity section to tap into.</li>
+        <li>But it is the only block on the page that tells the traveller nothing about the trip.</li>
+      </ul>
+      <span class="verdict warn">Flagged — left in place</span>
+    </div>
+    <div class="rcard">
+      <h3>Options for a later round (not decided)</h3>
+      <ul>
+        <li><strong>Hide until there is activity</strong> — the page ends at the tiles; nothing lost, nothing shown that says “coming”.</li>
+        <li><strong>Rewrite the copy in trip language</strong> — e.g. “Updates from the group will show up here.” No code change beyond the string.</li>
+        <li><strong>Leave as is</strong> — it is honest about the state of the feature.</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="sec" id="xxl">5 · XXL Dynamic Type (140 %)</h2>
+  <div class="sech"><p>The After page at 140 % text, light. Tiles keep two columns; the subtitles wrap to a second line
+  instead of truncating; no tile, plate or dot collides.</p></div>
+  <div class="phones"><div class="phone"><div class="plabel">After · light · XXL</div><div class="screen theme-light xxl"><div class="hero"><div class="hctl"><span class="hbtn">&#8249;</span><span class="hbtn">&#8943;</span></div><div class="hbottom"><span class="hbadge">UPCOMING</span><div class="hey">THIS TRIP BEGINS IN</div><div class="htitle">Kyoto, Japan</div><div class="hmeta">Apr 6–13, 2027 · 7 travelers</div><div class="cd"><span><b>71</b>DAYS</span><span><b>14</b>HRS</span><span><b>22</b>MIN</span><span><b>08</b>SEC</span></div></div></div><div class="sect"><div class="shead"><div class="skick">TRIP SECTIONS</div><div class="ssub">Tap into the room you need.</div></div><div class="tiles"><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="dot"></span></div><div class="tx"><b>Places</b><i>21 saved · 1 vote</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="dot"></span></div><div class="tx"><b>Itinerary</b><i>3 open</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><span class="dot"></span></div><div class="tx"><b>People</b><i>7 going</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg></span><span class="dot"></span></div><div class="tx"><b>Money</b><i>You owe $42</i></div></a><a class="tile off"><div class="top"><span class="plate ghost"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span></div><div class="tx"><b>Memories</b><i>Guest book later</i></div></a><a class="tile"><div class="top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="dot"></span></div><div class="tx"><b>Chat</b><i>Group thread</i></div></a></div></div><div class="sect"><div class="shead"><div class="skick">ACTIVITY</div></div><div class="card act"><span class="plate sandt"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div class="tx"><b>Nothing here yet</b><i>Trip activity will appear here after shared updates are wired in.</i></div></div></div></div></div></div>
+  <h2 class="sec" id="impl">6 · Implementation</h2>
+  <div class="sech"><p>Design handoff for @coding. Touch only <code>GroupTripApp/TripSummaryView.swift</code> plus a small plate
+  style; nothing in <code>AppTheme</code> changes and no other screen is affected.</p></div>
+  <table class="imp">
+    <thead><tr><th>File</th><th>Change</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>TripSummaryView.swift</code><br>· body (lines 43–110)</td>
+        <td>Delete <code>WhosGoingCard(participants:)</code> (line 110) and <code>chatActionCard</code> (line 114) from the <code>VStack</code>.
+            Order becomes: photo hero → <code>TripSectionsGrid</code> → <code>ActivityEmptyStateCard</code>.</td>
+        <td>2-line deletion</td>
+      </tr>
+      <tr>
+        <td><code>TripSummaryView.swift</code><br>· structs</td>
+        <td>Delete the private <code>WhosGoingCard</code> (650–684) and <code>chatActionCard</code> (292–311); <code>channelChatDestination</code>
+            (261) becomes unused, so delete it too. <code>chatLandingDestination</code> stays — the Chat tile uses it.</td>
+        <td>~50 lines removed</td>
+      </tr>
+      <tr>
+        <td><code>TripSummaryView.swift</code><br>· <code>TripSectionGridCard</code>, <code>PlaceholderTripSectionGridCard</code></td>
+        <td>Drop the <code>tint:</code> parameter and the six <code>AppTheme.FeatureColor</code> arguments in <code>TripSectionsGrid</code>
+            (516–578). Cards draw the forest plate instead:<br>
+            • active: plate <code>forestDeep</code> in light / <code>forest</code> in dark, glyph <code>card</code> in light / <code>background</code> in dark (9.2 / 9.4 : 1);<br>
+            • placeholder (Memories, signed-out Chat): <code>card</code> fill + 1 pt <code>border</code> stroke, glyph <code>secondaryText</code> (4.9 / 7.2 : 1).</td>
+        <td>~20 lines; either a 12-line <code>TripSectionPlate</code> view or a <code>filled</code> style on <code>WaniIconBadge</code> (its <code>tint.opacity(0.1)</code> back plate is what today’s colours ride on)</td>
+      </tr>
+      <tr>
+        <td><code>AppTheme.swift</code></td>
+        <td><code>FeatureColor</code> keeps working and stays — it is still used by <code>TripPlanningView</code>, <code>TripPlacesView</code>,
+            <code>ChatViews</code> and <code>PeoplePreviewCard</code>. Only the trip-sections call sites stop using it.</td>
+        <td>no change</td>
+      </tr>
+      <tr>
+        <td>Tests</td>
+        <td>No unit tests reference “Who’s going” or “Open group chat” on this screen (only the assistant’s own copy uses that
+            wording). Any UI test that scrolls for those strings or taps <code>Open group chat</code> will need removing or retargeting
+            to the Chat tile.</td>
+        <td>check the UI-test lane</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="rcard" style="margin-top:18px">
+    <h3>What is NOT in this handoff</h3>
+    <p>• The Activity card stays as is (flagged in §4, not decided).<br>
+       • No avatar faces on tiles (§3).<br>
+       • No layout change to the grid, no bento (§2 of the round-5 page).<br>
+       • Nothing else on the trip-details screen moves.</p>
+  </div>
+
+  <footer>
+    Source: <code>sawjai113/wanderaid-designs</code>, <code>variants/007-trip-sections-refined/</code>. Previous round:
+    <code>variants/006-trip-sections/</code> (five directions, now considered-only). App reference: <code>GroupTripApp/TripSummaryView.swift</code>
+    — body 43–110, <code>TripSectionsGrid</code> 475–583, <code>WhosGoingCard</code> 650–684, <code>ActivityEmptyStateCard</code> 686–707,
+    <code>chatActionCard</code> 292–311. Mockups only; no app code changed.
+  </footer>
+</div>
+</body>
+</html>

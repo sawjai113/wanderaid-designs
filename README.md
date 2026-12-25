@@ -17,7 +17,25 @@ Implementation tracking:
 - App spec: `Group Trip App/docs/plans/calm-user-dashboard-design-direction.md`
 - GitHub issue: https://github.com/sawjai113/GroupTrip/issues/1
 
-### Round 5 — Trip sections direction proposals (issue #43)
+### Round 5 — Trip sections: owner pick C, refined (issue #43)
+
+The owner picked **C · Forest plates** (one forest plate per icon on the existing 2 × 3 grid). E · Bento was liked but
+not chosen. This round also removes two blocks the owner flagged as redundant on the same screen.
+
+Review first:
+
+- Refined before → after, implementation notes: [`variants/007-trip-sections-refined/index.html`](variants/007-trip-sections-refined/index.html)
+- The proposal round (considered only): [`variants/006-trip-sections/index.html`](variants/006-trip-sections/index.html)
+
+What changes on the trip-details page:
+
+- Body order: hero → Trip sections → Activity (the Who’s going card and the Open group chat card are removed — both were
+  duplicates of the People and Chat tiles, which keep their count, unread dot and signed-out copy).
+- Icons: solid forest plate (light `forestDeep`, dark `forest`), cream / dark glyph; placeholders get an outlined plate.
+- Flagged, not removed: the Activity empty-state card reads like a placeholder now that it is the only block under the tiles.
+- Not included: avatar faces on tiles, any grid/bento change, anything else on the page.
+
+### Round 5 (archive) — Trip sections direction proposals (issue #43)
 
 A design pass on the six “Trip sections” cards on the trip-details screen — the icon colours predate Calm Editorial
 (`AppTheme.FeatureColor`) and the 2 × 3 grid may not be the best layout. Proposals only; nothing picked, no app code changed.
