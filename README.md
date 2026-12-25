@@ -17,6 +17,30 @@ Implementation tracking:
 - App spec: `Group Trip App/docs/plans/calm-user-dashboard-design-direction.md`
 - GitHub issue: https://github.com/sawjai113/GroupTrip/issues/1
 
+### Round 5 — Trip sections direction proposals (issue #43)
+
+A design pass on the six “Trip sections” cards on the trip-details screen — the icon colours predate Calm Editorial
+(`AppTheme.FeatureColor`) and the 2 × 3 grid may not be the best layout. Proposals only; nothing picked, no app code changed.
+
+Review first:
+
+- Directions (light + dark, XXL pass, icon study): [`variants/006-trip-sections/index.html`](variants/006-trip-sections/index.html)
+
+| # | Direction | Icon treatment | Layout |
+|---|-----------|----------------|--------|
+| A | **Ledger** | solid forest plate | six rows in one grouped card |
+| B | **Contents** | none — serif numerals 01–06 | six serif rows like a contents page |
+| C | **Forest plates** | solid forest plate | the existing 2 × 3 grid, colour fixed only |
+| D | **Lead + tiles** | ink glyphs, no plate | Money as a full-width lead card + 2 × 2 compact tiles |
+| E | **Bento** | sand-tint plates | Places tall, then stacked tiles, wide Memories row |
+
+Key points:
+
+- Icon treatment and layout are independent: any treatment can sit in any layout.
+- Every direction keeps the section header, the six SF Symbols, the exact subtitles and the `owed` unread dot.
+- No new colours or assets; existing `AppTheme.Editorial` tokens only.
+- Not proposed: 3 × 2 grid, horizontal scroller, six re-tinted hues, photo cards, duotone.
+
 ### Round 4 — Calm App Screens
 
 This screen set explores how the selected Calm Editorial direction scales beyond the dashboard.
